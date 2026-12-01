@@ -1,5 +1,5 @@
 * Advent of Code 2026 solutions in Common Lisp
-[[https://img.shields.io/badge/Common_Lisp-SBCL-3fb68b?logo=commonlisp&logoColor=white]]
+[[https://img.shields.io/badge/Common_Lisp-SBCL-3fb68b.svg?logo=commonlisp&logoColor=white]]
 
 Solving Advent of Code puzzles in Common Lisp as part of learning the language by doing puzzles rather than tutorials.
 
