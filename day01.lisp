@@ -10,17 +10,11 @@
 (defun sorted-ids (numbers)
   (mapcar #'car (sort (frequency-alist numbers) #'> :key #'cdr)))
 
-;; => 558775350
-(defun part1 (&optional (input (parse-input (read-input :format :lines))))
-  (apply #'* (subseq (sorted-ids input) 0 3)))
-
-;; => 85599756
-(defun part2 (&optional (input (parse-input (read-input :format :lines))))
-  (apply #'* (subseq (nreverse (sorted-ids input)) 0 3)))
-
-(defun solve ()
-  (solve-day (let* ((input (parse-input (read-input :format :lines)))
-                    (list (sorted-ids input))
+;; =>
+;; Part 1: 558775350
+;; Part 2: 85599756
+(defun solve (&optional (input (parse-input (read-input :format :lines))))
+  (solve-day (let* ((list (sorted-ids input))
                     (top-3 (subseq list 0 3))
                     (bottom-3 (subseq (nreverse list) 0 3)))
                (values (apply #'* top-3)
