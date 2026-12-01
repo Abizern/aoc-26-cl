@@ -18,4 +18,12 @@
 (defun part2 (&optional (input (parse-input (read-input :format :lines))))
   (apply #'* (subseq (nreverse (sorted-ids input)) 0 3)))
 
+(defun solve ()
+  (solve-day (let* ((input (parse-input (read-input :format :lines)))
+                    (list (sorted-ids input))
+                    (top-3 (subseq list 0 3))
+                    (bottom-3 (subseq (nreverse list) 0 3)))
+               (values (apply #'* top-3)
+                       (apply #'* bottom-3)))))
+
 (defparameter *example* '(57 57 55 57 76 78 57 45 43 78 43 76 43 78 57 45 57 76 43 43 76))
