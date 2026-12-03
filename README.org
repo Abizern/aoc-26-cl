@@ -57,7 +57,7 @@ Solutions in this repository
 |-----+----------------------+-------+-------------------------------------------|
 |   1 | Dusty Shed           | ⭐️⭐️ | Count frequencies of numbers in a list    |
 |   2 | Fulminating Farmland | ⭐️⭐️ | Modular distances around a "colour wheel" |
-|   3 |                      |       |                                           |
+|   3 | Foggy Forest         | ⭐️⭐️ | Squares at any rotation from corner pairs |
 |   4 |                      |       |                                           |
 |   5 |                      |       |                                           |
 |   6 |                      |       |                                           |

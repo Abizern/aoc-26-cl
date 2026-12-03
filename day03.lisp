@@ -10,83 +10,51 @@
 (defun trees (grid)
   (cells-matching grid #'tree-p))
 
-(defun diagonals (grid point)
-  (loop for r from (1+ (car point)) below (grid-rows grid)
-        for c from (1+ (cdr point)) below (grid-cols grid)
-        collect (cons r c)))
+(defun valid-arrangement-p (grid tl tr)
+  (let* ((dr (- (car tr) (car tl)))
+         (dc (- (cdr tr) (cdr tl)))
+         (bl (let ((new-r (+ (car tl) dc))
+                   (new-c (- (cdr tl) dr)))
+               (when (array-in-bounds-p grid new-r new-c)
+                 (cons new-r new-c))))
+         (br (when bl
+               (let ((new-r (+ (car bl) dr))
+                     (new-c (+ (cdr bl) dc)))
+                 (when (array-in-bounds-p grid new-r new-c)
+                   (cons new-r new-c))))))
+    (and bl
+         br
+         (tree-p (cell-value grid bl))
+         (tree-p (cell-value grid br)))))
 
-(defun diagonal-trees (grid tree)
-  (loop for d in (diagonals grid tree)
-        when (tree-p (cell-value grid d))
-          collect d))
-
-(defun tree-dimension (tl br)
-  (- (car br) (car tl)))
-
-(defun square-arrangement-p (grid tl br)
-  (let* ((dimension (tree-dimension tl br)))
-    (and (tree-p (cell-value grid (cons (+ (car tl) dimension) (cdr tl))))
-         (tree-p (cell-value grid (cons (car tl) (+ (cdr tl) dimension)))))))
-
-(defun valid-arrangment-p (grid tl tr)
-  (let ((dr (- (car tr) (car tl)))
-        (dc (- (cdr tr) (cdr tl))))
-    (labels ((bl ()
-               (let ((new-r (+ (car tl) dc))
-                     (new-c (- (cdr tl) dr)))
-                 (if (array-in-bounds-p grid new-r new-c)
-                     (cons new-r new-c)
-                     nil)))
-             (br (bl)
-               (unless (null bl)
-                 (let* ((new-r (+ (car bl) dr))
-                        (new-c (+ (cdr bl) dc)))
-                   (if (array-in-bounds-p grid new-r new-c)
-                       (cons new-r new-c))))))
-      (let* ((bl (bl))
-             (br (br bl)))
-        (and bl
-             br
-             (tree-p (cell-value grid bl))
-             (tree-p (cell-value grid br)))))))
-
-(defun corner-candidates (grid)
+(defun corner-candidates (grid row-test)
   (let ((trees (trees grid)))
     (loop for (cell . rest) on trees
           for r = (car cell)
           for c = (cdr cell)
           collect (cons cell
                         (loop for other in rest
-                              when (and (> (car other) r)
+                              when (and (funcall row-test (car other) r)
                                         (> (cdr other) c))
                                 collect other)))))
 
-(defun count-arrangements-tree (grid tree)
-  (loop for d in (diagonal-trees grid tree)
-        count (square-arrangement-p grid tree d)))
-
 (defun count-valid-arrangements-tree (grid corner-candidate)
   (let ((tl (car corner-candidate))
-        (brs (cdr corner-candidate)))
-    (loop for br in brs
-          count (valid-arrangment-p grid tl br))))
+        (trs (cdr corner-candidate)))
+    (loop for tr in trs
+          count (valid-arrangement-p grid tl tr))))
 
-(defun count-valid-arrangements (grid)
-  (loop for corner-candidate in (corner-candidates grid)
+(defun count-valid-arrangements (grid row-test)
+  (loop for corner-candidate in (corner-candidates grid row-test)
         sum (count-valid-arrangements-tree grid corner-candidate)))
-
-(defun count-arrangements (grid)
-  (loop for tree in (trees grid)
-        sum (count-arrangements-tree grid tree)))
 
 ;; => 283
 (defun part1 (&optional (grid (lines-to-grid (read-input :format :lines))))
-  (count-arrangements grid))
+  (count-valid-arrangements grid #'=))
 
 ;; => 947
 (defun part2 (&optional (grid (lines-to-grid (read-input :format :lines))))
-  (+ (count-valid-arrangements grid)
-     (count-arrangements grid)))
+  (count-valid-arrangements grid #'>=))
 
 ;;; Development
 
