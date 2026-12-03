@@ -51,19 +51,15 @@
              (tree-p (cell-value grid br)))))))
 
 (defun corner-candidates (grid)
-  (labels ((cell< (a b)
-             (or (< (car a) (car b))
-                 (and (= (car a) (car b))
-                      (< (cdr a) (cdr b))))))
-    (let ((trees (sort (trees grid) #'cell<)))
-      (loop for (cell . rest) on trees
-            for r = (car cell)
-            for c = (cdr cell)
-            collect (cons cell
-                          (loop for other in rest
-                                when (and (> (car other) r)
-                                          (> (cdr other) c))
-                                  collect other))))))
+  (let ((trees (trees grid)))
+    (loop for (cell . rest) on trees
+          for r = (car cell)
+          for c = (cdr cell)
+          collect (cons cell
+                        (loop for other in rest
+                              when (and (> (car other) r)
+                                        (> (cdr other) c))
+                                collect other)))))
 
 (defun count-arrangements-tree (grid tree)
   (loop for d in (diagonal-trees grid tree)
@@ -92,6 +88,8 @@
   (+ (count-valid-arrangements grid)
      (count-arrangements grid)))
 
+;;; Development
+
 ;; 2 in part 1
 (defparameter *ex1* '(".##.."
                       ".##.#"
@@ -106,7 +104,7 @@
                       "#####"
                       "#####"))
 
-;; should be 196 in part 2
+;; 196 in part 2
 (defparameter *ex3* '("#######"
                       "#######"
                       "#######"
@@ -114,3 +112,15 @@
                       "#######"
                       "#######"
                       "#######"))
+
+(defun check (part input expectation)
+  (= expectation (funcall part (lines-to-grid input))))
+
+(defun check-1 ()
+  (check #'part1 *ex1* 2))
+
+(defun check-2 ()
+  (check #'part1 *ex2* 30))
+
+(defun check-3 ()
+  (check #'part2 *ex3* 196))
