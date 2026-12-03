@@ -87,7 +87,7 @@
 (defun part1 (&optional (grid (lines-to-grid (read-input :format :lines))))
   (count-arrangements grid))
 
-;; =>
+;; => 947
 (defun part2 (&optional (grid (lines-to-grid (read-input :format :lines))))
   (+ (count-valid-arrangements grid)
      (count-arrangements grid)))
