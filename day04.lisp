@@ -19,7 +19,7 @@
 
 (defun min-instructions (barcode)
   (loop for l from 1 to (length barcode)
-        when (valid-period-p barcode l)
+        when (valid-length-p barcode l)
           return l))
 
 ;; => 8041
@@ -27,9 +27,10 @@
   (loop for line in lines
         sum (min-instructions line)))
 
-;; =>
-(defun part2 (&optional (input (read-input :format :lines)))
-  input)
+;; => 1601
+(defun part2 (&optional (barcodes (read-input :format :lines)))
+  (let ((barcode (apply #'concatenate 'string barcodes)))
+    (min-instructions barcode)))
 
 (defparameter *ex1* '("rgbrgbrgbr"
                       "?rv"
@@ -37,3 +38,18 @@
                       "??bg?v??"
                       "??b?????"
                       "???"))
+
+(defparameter *ex2* '("rro??"
+                      "?g"
+                      "?g???"
+                      "??r?????"
+                      "??g?"
+                      "??"
+                      "yy?v?o"
+                      "???v"
+                      "b?g??"
+                      "?y??v?or"
+                      "????r?o"
+                      "??"
+                      "?????"
+                      "?r??v?r"))
