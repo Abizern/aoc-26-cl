@@ -58,7 +58,7 @@ Solutions in this repository
 |   1 | Dusty Shed           | ⭐️⭐️ | Count frequencies of numbers in a list    |
 |   2 | Fulminating Farmland | ⭐️⭐️ | Modular distances around a "colour wheel" |
 |   3 | Foggy Forest         | ⭐️⭐️ | Squares at any rotation from corner pairs |
-|   4 |                      |       |                                           |
+|   4 | Perilous Pier        | ⭐️⭐️ | Shortest repeating period with wildcards  |
 |   5 |                      |       |                                           |
 |   6 |                      |       |                                           |
 |   7 |                      |       |                                           |
