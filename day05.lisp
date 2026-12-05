@@ -1,5 +1,6 @@
 (uiop:define-package :aoc-26/day05
   (:use :cl :aoc-26/utils)
+  (:import-from :alexandria #:hash-table-keys)
   (:import-from :cl-ppcre #:split)
   (:documentation "--- Day 5: Rhythmic Factory ---"))
 
@@ -44,7 +45,7 @@
 (defun bksp (display)
   (if (= (length display) 1)
       (list 0)
-      (reverse (cdr (reverse display)))))
+      (butlast display)))
 
 (defun oct (display)
   (let ((n (digits-to-number display)))
@@ -65,6 +66,18 @@
     (:oct  (oct display))
     (:bksp (bksp display))))
 
+(defun sum-maximums (buttons)
+  (let ((seen (make-hash-table :test #'equal)))
+    (labels ((dfs (display)
+             (unless (gethash display seen)
+               (setf (gethash display seen) t)
+               (loop for button in buttons
+                     for d = (press-button display button)
+                     unless (> (length d) 4)
+                       do (dfs d)))))
+      (dfs '(0))
+      (reduce #'+ (mapcar (lambda (display) (digits-to-number display)) (hash-table-keys seen))))))
+
 ;; => 18787
 (defun part1 (&optional (buttons (parse-input (read-input))))
   (let ((seen (make-hash-table :test #'eql)))
@@ -78,9 +91,9 @@
     (loop for val being the hash-keys of seen
           sum val)))
 
-;; =>
-(defun part2 (&optional (input (parse-input (read-input))))
-  input)
+;; => 41068008
+(defun part2 (&optional (buttons (parse-input (read-input))))
+  (sum-maximums buttons))
 
 ;; => part1 4268
 ;; => part2 35332647
