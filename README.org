@@ -60,7 +60,7 @@ Solutions in this repository
 |   3 | Foggy Forest         | ⭐️⭐️ | Squares at any rotation from corner pairs |
 |   4 | Perilous Pier        | ⭐️⭐️ | Shortest repeating period with wildcards  |
 |   5 | Rhythmic Factory     | ⭐️⭐️ | DFS over reachable microwave displays     |
-|   6 |                      |       |                                           |
+|   6 | Obscured Airfield    | ⭐️⭐️ | Grid layout from BFS distances to corners |
 |   7 |                      |       |                                           |
 |   8 |                      |       |                                           |
 |   9 |                      |       |                                           |
