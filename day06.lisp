@@ -17,12 +17,6 @@
                       (push head (gethash tail nodes '()))))
     nodes))
 
-(defun multi-intersection (lists &key (test #'eql))
-  (if (null lists)
-      nil
-      (reduce (lambda (l1 l2) (intersection l1 l2 :test test))
-              lists)))
-
 (defun get-corners (nodes)
   (loop for k being the hash-key of nodes using (hash-value v)
         when (= 2 (length v))
