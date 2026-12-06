@@ -59,7 +59,7 @@ Solutions in this repository
 |   2 | Fulminating Farmland | ⭐️⭐️ | Modular distances around a "colour wheel" |
 |   3 | Foggy Forest         | ⭐️⭐️ | Squares at any rotation from corner pairs |
 |   4 | Perilous Pier        | ⭐️⭐️ | Shortest repeating period with wildcards  |
-|   5 |                      |       |                                           |
+|   5 | Rhythmic Factory     | ⭐️⭐️ | DFS over reachable microwave displays     |
 |   6 |                      |       |                                           |
 |   7 |                      |       |                                           |
 |   8 |                      |       |                                           |
