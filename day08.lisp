@@ -5,9 +5,6 @@
 
 (in-package :aoc-26/day08)
 
-(defun tri (n)
-  (/ (* (1+ n) n) 2))
-
 (defstruct input
   seed
   start
@@ -21,13 +18,13 @@
 
 (defun step-from-offset (offset)
   (let ((candidate (isqrt (* 2 offset))))
-    (if (<= (tri candidate) offset)
+    (if (<= (triangle candidate) offset)
         (1+ candidate)
         candidate)))
 
 (defun source-index-from-offset (offset)
   (let* ((n (step-from-offset offset))
-         (j (- offset (tri (1- n)))))
+         (j (- offset (triangle (1- n)))))
     (- (* 2 n) 2 j)))
 
 (defun source-index-for-p-index (seed-length p-index)
