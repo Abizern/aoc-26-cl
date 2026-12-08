@@ -62,7 +62,7 @@ Solutions in this repository
 |   5 | Rhythmic Factory     | ⭐️⭐️ | DFS over reachable microwave displays     |
 |   6 | Obscured Airfield    | ⭐️⭐️ | Grid layout from BFS distances to corners |
 |   7 | Lava Flows           | ⭐️    | Resolve chained relative coordinates      |
-|   8 |                      |       |                                           |
+|   8 | Word Pass            | ⭐️⭐️ | Trace letters back through self-copying   |
 |   9 |                      |       |                                           |
 |  10 |                      |       |                                           |
 |  11 |                      |       |                                           |
