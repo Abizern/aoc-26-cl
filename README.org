@@ -61,7 +61,7 @@ Solutions in this repository
 |   4 | Perilous Pier        | ⭐️⭐️ | Shortest repeating period with wildcards  |
 |   5 | Rhythmic Factory     | ⭐️⭐️ | DFS over reachable microwave displays     |
 |   6 | Obscured Airfield    | ⭐️⭐️ | Grid layout from BFS distances to corners |
-|   7 |                      |       |                                           |
+|   7 | Lava Flows           | ⭐️    | Resolve chained relative coordinates      |
 |   8 |                      |       |                                           |
 |   9 |                      |       |                                           |
 |  10 |                      |       |                                           |
