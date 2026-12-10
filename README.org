@@ -64,7 +64,7 @@ Solutions in this repository
 |   7 | Lava Flows           | ⭐️    | Resolve chained relative coordinates      |
 |   8 | Word Pass            | ⭐️⭐️ | Trace letters back through self-copying   |
 |   9 | Peaceful Parlor      | ⭐️    | Deduce damaged traces until stable        |
-|  10 |                      |       |                                           |
+|  10 | Icy Expanse          | ⭐️    | Frontier BFS from robots to shelters      |
 |  11 |                      |       |                                           |
 |  12 |                      |       |                                           |
 
