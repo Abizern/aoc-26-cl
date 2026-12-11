@@ -41,11 +41,14 @@
         (operation op acc val)
         acc)))
 
+(defun location-from (input instructions)
+  (loop for instruction in instructions
+        for acc = (execute input instruction) then (execute acc instruction)
+        finally (return acc)))
+
 ;; => 16035002
 (defun part1 (&optional (instructions (parse-input (read-input :format :lines))))
-  (loop for instruction in instructions
-        for acc = (execute 2026 instruction) then (execute acc instruction)
-        finally (return acc)))
+  (location-from 2026 instructions))
 
 ;; =>
 (defun part2 (&optional (instructions (parse-input (read-input :format :lines))))
