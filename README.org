@@ -65,7 +65,7 @@ Solutions in this repository
 |   8 | Word Pass            | ⭐️⭐️ | Trace letters back through self-copying   |
 |   9 | Peaceful Parlor      | ⭐️    | Deduce damaged traces until stable        |
 |  10 | Icy Expanse          | ⭐️    | Frontier BFS from robots to shelters      |
-|  11 |                      |       |                                           |
+|  11 | Sprawling Warehouse  | ⭐️    | Run a conditional accumulator program     |
 |  12 |                      |       |                                           |
 
 ** Remember
